@@ -1,0 +1,311 @@
+
+   <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Food-H</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <!-- Audio Elements -->
+    <audio id="catchSound">
+        <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.wav" type="audio/wav">
+    </audio>
+    <audio id="missSound">
+        <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.wav" type="audio/wav">
+    </audio>
+    <audio id="bonusSound">
+        <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.wav" type="audio/wav">
+    </audio>
+    <audio id="levelCompleteSound">
+        <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.wav" type="audio/wav">
+    </audio>
+
+    <!-- Main Menu Screen -->
+    <div id="mainMenu" class="screen active">
+        <div class="menu-container">
+            <h1 class="game-title">F<span>oo</span>d-H</h1>
+            <p class="game-subtitle">Sauvez la Nourriture & la Planète!</p>
+
+            <div class="menu-buttons">
+                <button class="menu-btn primary" onclick="startGame('solo')">
+                    <span class="btn-icon">🎮</span> Mode Solo
+                </button>
+                <button class="menu-btn secondary" onclick="startGame('multiplayer')">
+                    <span class="btn-icon">👥</span> Mode Multijoueur
+                </button>
+                <button class="menu-btn" onclick="showStats()">
+                    <span class="btn-icon">📊</span> Statistiques
+                </button>
+                <button class="menu-btn" onclick="showInstructions()">
+                    <span class="btn-icon">❓</span> Comment jouer
+                </button>
+            </div>
+
+            <div class="environmental-impact">
+                <p class="impact-text">Ensemble contre le gaspillage alimentaire</p>
+                <div class="impact-stats">
+                    <span>Aliments sauvés aujourd'hui: <strong id="dailySaved">0</strong></span>
+                </div>
+            </div>
+
+            <div class="download-section">
+                <p>Téléchargez l'application mobile:</p>
+                <a href="FoodH.apk" class="download-btn" download>
+                    📱 Télécharger APK
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Instructions Screen -->
+    <div id="instructionsScreen" class="screen">
+        <div class="instructions-container">
+            <h2>Comment jouer</h2>
+            <div class="instruction-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Déplacez l'icône de nourriture</h3>
+                    <p>Utilisez les flèches gauche et droite, la souris ou votre doigt sur mobile pour déplacer l'icône de nourriture et attraper les aliments qui tombent.</p>
+                </div>
+            </div>
+            <div class="instruction-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Attrapez les aliments bénéfiques</h3>
+                    <p>Les aliments verts vous rapportent des points. Les aliments rouges vous font perdre des vies. Plus vous en sauvez, plus vous aidez!</p>
+                </div>
+            </div>
+            <div class="instruction-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Collectez les bonus</h3>
+                    <p>Des bonus spéciaux apparaissent parfois : vies supplémentaires, points bonus, ou protection temporaire.</p>
+                </div>
+            </div>
+            <div class="instruction-step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Envois humanitaires</h3>
+                    <p>Les aliments récupérés sont envoyés vers des zones en crise. Chaque niveau complété sauve des vies!</p>
+                </div>
+            </div>
+            <button class="back-btn" onclick="showMainMenu()">Retour au menu</button>
+        </div>
+    </div>
+
+    <!-- Stats Screen -->
+    <div id="statsScreen" class="screen">
+        <div class="stats-container">
+            <h2>Vos Statistiques</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalFoodSaved">0</div>
+                    <div class="stat-label">Aliments sauvés</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="bestScore">0</div>
+                    <div class="stat-label">Meilleur score</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="levelsCompleted">0</div>
+                    <div class="stat-label">Niveaux complétés</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="humanitarianSends">0</div>
+                    <div class="stat-label">Envois humanitaires</div>
+                </div>
+            </div>
+            <div class="achievements">
+                <h3>Réalisations</h3>
+                <div class="achievement-list" id="achievementList">
+                    <!-- Achievements will be populated by JavaScript -->
+                </div>
+            </div>
+            <button class="back-btn" onclick="showMainMenu()">Retour au menu</button>
+        </div>
+    </div>
+
+    <!-- Environment Selection -->
+    <div id="environmentScreen" class="screen">
+        <div class="environment-container">
+            <h2>Choisissez votre environnement</h2>
+            <div class="environment-grid">
+                <div class="environment-card" onclick="selectEnvironment('restaurant')">
+                    <div class="env-icon">🍽️</div>
+                    <h3>Restaurant</h3>
+                    <p>Cuisine professionnelle avec défis rapides</p>
+                    <div class="env-difficulty">Difficulté: ⭐⭐⭐</div>
+                </div>
+                <div class="environment-card" onclick="selectEnvironment('beach')">
+                    <div class="env-icon">🏖️</div>
+                    <h3>Plage</h3>
+                    <p>Picnic en bord de mer avec vent</p>
+                    <div class="env-difficulty">Difficulté: ⭐⭐</div>
+                </div>
+                <div class="environment-card" onclick="selectEnvironment('home')">
+                    <div class="env-icon">🏠</div>
+                    <h3>Maison</h3>
+                    <p>Cuisine familiale décontractée</p>
+                    <div class="env-difficulty">Difficulté: ⭐</div>
+                </div>
+                <div class="environment-card" onclick="selectEnvironment('gym')">
+                    <div class="env-icon">💪</div>
+                    <h3>Salle de sport</h3>
+                    <p>Snacks énergétiques en mouvement</p>
+                    <div class="env-difficulty">Difficulté: ⭐⭐⭐</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="gameScreen" class="screen">
+        <div class="game-header">
+            <div class="game-info">
+                <div class="info-item">
+                    <span class="info-label">Score:</span>
+                    <span id="score">0</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Niveau:</span>
+                    <span id="level">1</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Vies:</span>
+                    <span id="lives">❤ ❤ ❤</span>
+                </div>
+                <div class="info-item" id="playerTurn" style="display: none;">
+                    <span class="info-label">Joueur:</span>
+                    <span id="currentPlayer">1</span>
+                </div>
+            </div>
+            <button class="pause-btn" onclick="pauseGame()">⏸</button>
+        </div>
+
+        <div class="game-area" id="gameArea">
+            <div class="environment-bg" id="environmentBg"></div>
+            <div class="food-container" id="foodContainer"></div>
+            <div class="env-icon-container" id="envIconContainer">
+                <div class="env-icon">🍽️</div>
+            </div>
+        </div>
+
+        <div class="game-controls">
+            <div class="movement-indicator">
+                <p>Utilisez les flèches ← →, la souris ou votre doigt pour déplacer</p>
+            </div>
+            <div class="combo-counter" id="comboCounter" style="display: none;">
+                <span>Combo: x<span id="comboValue">1</span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Level Complete Screen -->
+    <div id="levelCompleteScreen" class="screen">
+        <div class="level-complete-container">
+            <h2>Niveau terminé!</h2>
+            <div class="celebration">🎉</div>
+            <div class="level-results">
+                <div class="result-item">
+                    <span class="result-icon">🍎</span>
+                    <span>Aliments sauvés: <span id="levelFoodSaved">0</span></span>
+                </div>
+                <div class="result-item">
+                    <span class="result-icon">📈</span>
+                    <span>Points gagnés: <span id="levelScore">0</span></span>
+                </div>
+                <div class="result-item">
+                    <span class="result-icon">📦</span>
+                    <span>Envois humanitaires: <span id="levelHumanitarian">0</span></span>
+                </div>
+                <div class="result-item">
+                    <span class="result-icon">⚡</span>
+                    <span>Bonus combo: <span id="levelComboBonus">0</span></span>
+                </div>
+            </div>
+            <div class="humanitarian-message">
+                <p class="humanitarian-text">
+                    Félicitations! Vos aliments ont été redistribués avec succès
+                    vers <span id="crisisRegion">une zone en crise</span>!
+                </p>
+                <div class="distribution-animation">
+                    <div class="truck">🚚</div>
+                    <div class="food-items"></div>
+                    <div class="destination">🌍</div>
+                </div>
+            </div>
+            <div class="level-complete-actions">
+                <button class="continue-btn" onclick="nextLevel()">Niveau suivant</button>
+                <button class="menu-btn" onclick="showMainMenu()">Menu principal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameOverScreen" class="screen">
+        <div class="game-over-container">
+            <h2>Fin de partie</h2>
+            <div class="final-results">
+                <div class="result-item">
+                    <span class="result-icon">📈</span>
+                    <span>Score final: <span id="finalScore">0</span></span>
+                </div>
+                <div class="result-item">
+                    <span class="result-icon">🍎</span>
+                    <span>Total aliments sauvés: <span id="totalFoodSavedResult">0</span></span>
+                </div>
+                <div class="result-item">
+                    <span class="result-icon">📦</span>
+                    <span>Impact humanitaire: <span id="totalHumanitarianResult">0</span> repas envoyés</span>
+                </div>
+                <div class="result-item new-record" id="newRecordItem" style="display: none;">
+                    <span class="result-icon">🏆</span>
+                    <span>Nouveau record personnel!</span>
+                </div>
+            </div>
+            <div class="game-over-actions">
+                <button class="restart-btn" onclick="restartGame()">Rejouer</button>
+                <button class="menu-btn" onclick="showMainMenu()">Menu principal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pause Screen -->
+    <div id="pauseScreen" class="screen">
+        <div class="pause-container">
+            <h2>Jeu en pause</h2>
+            <div class="pause-info">
+                <p>Niveau actuel: <span id="pauseLevel">1</span></p>
+                <p>Score: <span id="pauseScore">0</span></p>
+                <p>Vies restantes: <span id="pauseLives">3</span></p>
+            </div>
+            <div class="pause-actions">
+                <button class="continue-btn" onclick="resumeGame()">Continuer</button>
+                <button class="restart-btn" onclick="restartGame()">Recommencer</button>
+                <button class="menu-btn" onclick="showMainMenu()">Menu principal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Multiplayer Turn Screen -->
+    <div id="multiplayerTurnScreen" class="screen">
+        <div class="turn-container">
+            <h2>Tour du Joueur <span id="nextPlayerNumber">2</span></h2>
+            <div class="turn-info">
+                <p>Préparez-vous pour votre tour!</p>
+                <div class="current-scores" id="currentScores">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+            <button class="continue-btn" onclick="startPlayerTurn()">Commencer mon tour</button>
+        </div>
+    </div>
+          <script src="script.js"></script>
+        </body>
+</html>
